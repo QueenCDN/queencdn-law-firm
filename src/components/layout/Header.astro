@@ -25,7 +25,7 @@ const tel = `tel:${b.phone.replace(/\s/g, '')}`;
   </div>
 </div>
 
-<header data-header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-[2px]">
+<header data-header class="sticky top-0 z-40 border-b border-line bg-bg">
   <nav class="container-site flex h-[4.5rem] items-center gap-10 lg:h-20" aria-label="Main">
     <a href="/" class="shrink-0">
       <Wordmark />
@@ -66,7 +66,7 @@ const tel = `tel:${b.phone.replace(/\s/g, '')}`;
     </div>
   </nav>
 
-  <div id="mobile-menu" hidden class="fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto bg-primary text-bg lg:hidden">
+  <div id="mobile-menu" hidden class="fixed inset-x-0 top-[4.5rem] h-[calc(100dvh-4.5rem)] overflow-y-auto bg-primary text-bg lg:hidden">
     <div class="container-site flex min-h-full flex-col py-8">
       <ul>
         {
