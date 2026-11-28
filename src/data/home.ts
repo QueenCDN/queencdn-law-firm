@@ -64,5 +64,13 @@ export const sections = {
   reviews: {
     label: 'Client reviews',
     title: 'What our clients say',
+    text: 'Shared with permission. Initials only, because discretion is part of the job.',
+  },
+  cta: {
+    label: 'Consultation',
+    titleStart: 'A clear answer starts',
+    titleAccent: 'with one conversation.',
+    text: 'Tell us briefly what happened. A lawyer, not an assistant, will read your request and call you back within one working day.',
+    phoneLabel: 'Or call the office',
   },
 };

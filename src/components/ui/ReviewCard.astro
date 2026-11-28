@@ -1,0 +1,29 @@
+---
+/** Review: burgundy serif quote mark, italic serif quote, initials and context in small caps. */
+export interface Props {
+  quote: string;
+  author: string;
+  detail: string;
+  area: string;
+  size?: 'lg' | 'md';
+  class?: string;
+}
+
+const { quote, author, detail, area, size = 'md', class: className } = Astro.props;
+const large = size === 'lg';
+---
+
+<figure data-reveal class={className}>
+  <span
+    class:list={['block font-heading leading-none text-wine select-none', large ? 'h-14 text-8xl md:h-16 md:text-9xl' : 'h-8 text-6xl']}
+    aria-hidden="true">&ldquo;</span
+  >
+  <blockquote class:list={['font-heading text-fg italic', large ? 'mt-4 text-[1.6rem] leading-snug md:text-[2.1rem]' : 'mt-2 text-lg leading-relaxed']}>
+    <p>{quote}</p>
+  </blockquote>
+  <figcaption class:list={['flex flex-wrap items-baseline gap-x-3 gap-y-1', large ? 'mt-8' : 'mt-5']}>
+    <span class="font-semibold text-fg">{author}</span>
+    <span class="text-sm text-muted">{detail}</span>
+    <span class="eyebrow basis-full text-accent-ink">{area}</span>
+  </figcaption>
+</figure>

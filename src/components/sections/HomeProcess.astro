@@ -1,0 +1,25 @@
+---
+/** Home: "How we work" as a four-step timeline under a margin-note header. */
+import { steps, sections } from '../../data/home';
+import SectionHeader from '../ui/SectionHeader.astro';
+import StepItem from '../ui/StepItem.astro';
+
+const s = sections.process;
+---
+
+<section class="section-y border-t border-line" aria-labelledby="process-title">
+  <div class="container-site">
+    <SectionHeader label={s.label} title={s.title} text={s.text}>
+      <span slot="title" id="process-title">{s.title}</span>
+    </SectionHeader>
+
+    <div class="relative mt-14 md:mt-20">
+      <!-- Timeline line: vertical on mobile, horizontal from lg -->
+      <div class="absolute top-2 bottom-2 left-[5.5px] w-px bg-line lg:hidden" aria-hidden="true"></div>
+      <div data-rule class="absolute top-0 left-0 hidden h-px w-full bg-accent/60 lg:block" aria-hidden="true"></div>
+      <ol class="relative grid lg:grid-cols-4">
+        {steps.map((step, i) => <StepItem step={i + 1} title={step.title} text={step.text} />)}
+      </ol>
+    </div>
+  </div>
+</section>

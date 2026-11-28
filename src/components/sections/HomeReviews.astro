@@ -1,0 +1,25 @@
+---
+/** Home: one large featured review on the left, three shorter ones stacked on the right. */
+import { reviews } from '../../data/reviews';
+import { sections } from '../../data/home';
+import SectionHeader from '../ui/SectionHeader.astro';
+import ReviewCard from '../ui/ReviewCard.astro';
+
+const [featured, ...rest] = reviews;
+const s = sections.reviews;
+---
+
+<section class="section-y" aria-labelledby="reviews-title">
+  <div class="container-site">
+    <SectionHeader label={s.label} title={s.title} text={s.text}>
+      <span slot="title" id="reviews-title">{s.title}</span>
+    </SectionHeader>
+
+    <div class="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-8">
+      <ReviewCard {...featured} size="lg" class="lg:col-span-7 lg:pr-10" />
+      <div class="border-t border-line lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10">
+        {rest.map((review) => <ReviewCard {...review} class="border-b border-line py-8 first:pt-10 last:border-b-0 last:pb-0 lg:first:pt-0" />)}
+      </div>
+    </div>
+  </div>
+</section>
