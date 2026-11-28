@@ -1,0 +1,23 @@
+---
+/** Maps the `icon` name from practice area content to a Lucide icon. */
+import { Building2, Landmark, Plane, HeartHandshake, Scale, ScrollText } from '@lucide/astro';
+
+export interface Props {
+  name: string;
+  class?: string;
+}
+
+const icons = {
+  'building-2': Building2,
+  landmark: Landmark,
+  plane: Plane,
+  'heart-handshake': HeartHandshake,
+  scale: Scale,
+  'scroll-text': ScrollText,
+} as const;
+
+const { name, class: className } = Astro.props;
+const Icon = icons[name as keyof typeof icons] ?? Scale;
+---
+
+<Icon class={className} stroke-width={1.25} aria-hidden="true" />

@@ -1,0 +1,28 @@
+---
+/** Practice area as a list row: icon, serif title, one-line summary, arrow. */
+import { ArrowRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import PracticeIcon from './PracticeIcon.astro';
+
+export interface Props {
+  area: CollectionEntry<'practiceAreas'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { area, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<li class="border-b border-line">
+  <a
+    href={`/practice-areas/${area.id}`}
+    class="group grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-2 py-7 transition-colors md:grid-cols-[3rem_minmax(0,5fr)_minmax(0,6fr)_auto] md:items-center md:gap-x-8 md:py-9"
+  >
+    <PracticeIcon name={area.data.icon} class="mt-1 size-7 text-accent md:mt-0 md:size-8" />
+    <H class="text-2xl leading-tight transition-colors group-hover:text-wine md:text-[1.85rem]">{area.data.title}</H>
+    <p class="col-start-2 text-muted md:col-start-auto">{area.data.summary}</p>
+    <ArrowRight
+      class="col-start-3 row-start-1 mt-1.5 size-5 text-fg/50 transition-all duration-200 group-hover:translate-x-1 group-hover:text-wine md:col-start-auto md:row-start-auto md:mt-0"
+      aria-hidden="true"
+    />
+  </a>
+</li>

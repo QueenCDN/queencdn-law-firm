@@ -1,0 +1,28 @@
+---
+/** Home: featured case results as a ledger. */
+import { getCollection, getEntry } from 'astro:content';
+import { sections } from '../../data/home';
+import SectionHeader from '../ui/SectionHeader.astro';
+import CaseRow from '../ui/CaseRow.astro';
+import TextLink from '../ui/TextLink.astro';
+
+const featured = (await getCollection('cases', ({ data }) => data.featured)).sort((a, b) => a.data.order - b.data.order);
+const rows = await Promise.all(
+  featured.map(async (item) => ({ item, areaTitle: (await getEntry(item.data.area))?.data.title ?? '' })),
+);
+const s = sections.cases;
+---
+
+<section class="section-y" aria-labelledby="cases-title">
+  <div class="container-site">
+    <SectionHeader label={s.label} title={s.title} text={s.text}>
+      <span slot="title" id="cases-title">{s.title}</span>
+    </SectionHeader>
+    <ul class="mt-14 border-b border-line">
+      {rows.map(({ item, areaTitle }) => <CaseRow item={item} areaTitle={areaTitle} />)}
+    </ul>
+    <div class="mt-10 flex md:justify-end">
+      <TextLink href={s.link.href}>{s.link.label}</TextLink>
+    </div>
+  </div>
+</section>
