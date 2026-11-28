@@ -1,0 +1,24 @@
+---
+/** Secondary link: text with a thin brass line and an arrow. */
+import { ArrowRight } from '@lucide/astro';
+
+export interface Props {
+  href: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { href, tone = 'dark', class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center gap-2 border-b pb-1 font-semibold transition-colors duration-200',
+    tone === 'dark' ? 'border-accent text-fg hover:border-wine hover:text-wine' : 'border-accent-light text-bg hover:text-accent-light',
+    className,
+  ]}
+>
+  <slot />
+  <ArrowRight class="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+</a>

@@ -1,0 +1,72 @@
+---
+/**
+ * Base layout for every page.
+ * Handles SEO, schema.org, global styles, skip link, header and footer.
+ */
+import '@fontsource/libre-caslon-text/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/libre-caslon-text/700.css';
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+import SEO from '../components/seo/SEO.astro';
+import Schema from '../components/seo/Schema.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { site } from '../config/site';
+import { businessSchema, websiteSchema } from '../lib/schema';
+
+export interface Props {
+  /** Page title. Leave empty on the home page to use site.defaultTitle */
+  title?: string;
+  /** Unique meta description for this page (140–160 characters) */
+  description?: string;
+  /** Social preview image path (1200×630) */
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** Extra schema.org objects for this page (FAQ, breadcrumbs, services...) */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, image, type, noindex, schema = [] } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <SEO title={title} description={description} image={image} type={type} noindex={noindex} />
+    <Schema data={[businessSchema(), websiteSchema(), ...schema]} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh flex flex-col overflow-x-clip bg-bg text-fg antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-fg focus:text-bg focus:px-4 focus:py-2">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Reveal on scroll: fade-up for [data-reveal], draw-in for [data-rule]. One time only.
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-rule]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

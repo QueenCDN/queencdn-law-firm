@@ -1,0 +1,19 @@
+---
+/** Text wordmark: serif name with a small-caps line under it. */
+import { site } from '../../config/site';
+
+export interface Props {
+  tone?: 'dark' | 'light';
+}
+
+const { tone = 'dark' } = Astro.props;
+---
+
+<span class="inline-flex flex-col leading-none">
+  <span class:list={['font-heading text-[1.45rem] tracking-tight', tone === 'dark' ? 'text-fg' : 'text-bg']}>
+    Sterling <span class="italic">&amp;</span> Co.
+  </span>
+  <span class:list={['eyebrow mt-1.5 text-[0.625rem]! tracking-[0.22em]!', tone === 'dark' ? 'text-accent-ink' : 'text-accent-light']}>
+    Solicitors · Est. {site.founded}
+  </span>
+</span>

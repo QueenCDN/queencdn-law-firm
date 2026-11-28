@@ -1,0 +1,110 @@
+---
+/**
+ * Navy utility bar (desktop) + sticky ivory header with wordmark, navigation and consultation button.
+ * Mobile: full-screen navy menu.
+ */
+import { Menu, X, Phone } from '@lucide/astro';
+import { site } from '../../config/site';
+import { navigation, primaryCta } from '../../config/navigation';
+import Wordmark from '../ui/Wordmark.astro';
+import Button from '../ui/Button.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => current === href || current.startsWith(`${href}/`);
+const b = site.business;
+const tel = `tel:${b.phone.replace(/\s/g, '')}`;
+---
+
+<div class="hidden bg-primary text-bg/80 lg:block">
+  <div class="container-site flex h-9 items-center justify-between text-[0.8125rem]">
+    <p>{b.address.street}, Holborn, {b.address.city} {b.address.postalCode}</p>
+    <p class="flex items-center gap-6">
+      <span>Mon – Fri, 9:00 – 18:30</span>
+      <a href={tel} class="link-draw text-bg">{b.phone}</a>
+    </p>
+  </div>
+</div>
+
+<header data-header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-[2px]">
+  <nav class="container-site flex h-[4.5rem] items-center gap-10 lg:h-20" aria-label="Main">
+    <a href="/" aria-label="Sterling & Co. home" class="shrink-0">
+      <Wordmark />
+    </a>
+
+    <ul class="ml-auto hidden items-center gap-8 lg:flex">
+      {
+        navigation.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="link-draw py-1 text-[0.9375rem] font-semibold text-fg/80 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:[background-size:100%_1px]"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ml-auto flex items-center gap-3 lg:ml-0">
+      <span class="hidden sm:block"><Button href={primaryCta.href} size="sm">{primaryCta.label}</Button></span>
+      <a href={tel} class="inline-flex size-11 items-center justify-center border border-line sm:hidden" aria-label={`Call ${b.phone}`}>
+        <Phone class="size-4" aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        data-menu-button
+        class="inline-flex size-11 items-center justify-center border border-fg/30 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Menu class="menu-open size-5" aria-hidden="true" />
+        <X class="menu-close hidden size-5" aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" hidden class="fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto bg-primary text-bg lg:hidden">
+    <div class="container-site flex min-h-full flex-col py-8">
+      <ul>
+        {
+          navigation.map((item) => (
+            <li class="border-b border-bg/15">
+              <a href={item.href} class="flex items-center justify-between py-5 font-heading text-3xl">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-auto pt-10">
+        <Button href={primaryCta.href} variant="light" arrow class="w-full">{primaryCta.label}</Button>
+        <address class="mt-8 text-sm text-bg/70 not-italic">
+          {b.address.street}, {b.address.city} {b.address.postalCode}<br />
+          <a href={tel} class="text-bg">{b.phone}</a> · <a href={`mailto:${b.email}`} class="text-bg">{b.email}</a>
+        </address>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.getElementById('mobile-menu');
+
+  const setOpen = (open: boolean) => {
+    if (!button || !menu) return;
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    button.querySelector('.menu-open')?.classList.toggle('hidden', open);
+    button.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+
+  button?.addEventListener('click', () => setOpen(Boolean(menu?.hidden)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

@@ -1,0 +1,90 @@
+---
+/** Navy footer: closing statement, office, links, contacts and the legal disclaimer. */
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site';
+import { navigation, primaryCta } from '../../config/navigation';
+import { footer } from '../../data/footer';
+import Wordmark from '../ui/Wordmark.astro';
+import Button from '../ui/Button.astro';
+
+const areas = (await getCollection('practiceAreas')).sort((a, b) => a.data.order - b.data.order);
+const b = site.business;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-bg">
+  <div class="container-site pt-16 pb-10 md:pt-24">
+    <div class="grid gap-10 border-b border-bg/15 pb-14 md:grid-cols-12 md:items-end">
+      <p class="font-heading text-4xl leading-[1.1] md:col-span-8 md:text-6xl">
+        Clear legal answers.<br /><span class="text-accent-light italic">Strong protection.</span>
+      </p>
+      <div class="md:col-span-4 md:justify-self-end">
+        <Button href={primaryCta.href} variant="light" arrow>{primaryCta.label}</Button>
+      </div>
+    </div>
+
+    <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <Wordmark tone="light" />
+        <address class="mt-6 leading-relaxed text-bg/75 not-italic">
+          {b.address.street}<br />
+          Holborn, {b.address.city} {b.address.postalCode}<br />
+          United Kingdom
+        </address>
+      </div>
+
+      <nav aria-label="Practice areas" class="lg:col-span-3">
+        <h2 class="eyebrow text-accent-light">Practice areas</h2>
+        <ul class="mt-5 space-y-2.5">
+          {
+            areas.map((area) => (
+              <li>
+                <a href={`/practice-areas/${area.id}`} class="link-draw text-bg/80 hover:text-bg">
+                  {area.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Firm" class="lg:col-span-2">
+        <h2 class="eyebrow text-accent-light">The firm</h2>
+        <ul class="mt-5 space-y-2.5">
+          {
+            navigation
+              .filter((item) => item.href !== '/practice-areas')
+              .map((item) => (
+                <li>
+                  <a href={item.href} class="link-draw text-bg/80 hover:text-bg">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+          }
+          <li><a href={primaryCta.href} class="link-draw text-bg/80 hover:text-bg">Consultation</a></li>
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <h2 class="eyebrow text-accent-light">Contact</h2>
+        <ul class="mt-5 space-y-2.5 text-bg/80">
+          <li><a href={`tel:${b.phone.replace(/\s/g, '')}`} class="link-draw hover:text-bg">{b.phone}</a></li>
+          <li><a href={`mailto:${b.email}`} class="link-draw hover:text-bg">{b.email}</a></li>
+          {
+            b.hoursLabel.map((h) => (
+              <li class="text-bg/60">
+                {h.days}: {h.time}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-bg/15 pt-8 text-sm text-bg/60 md:flex-row md:justify-between md:gap-12">
+      <p class="max-w-3xl">{footer.disclaimer}</p>
+      <p class="shrink-0">© {year} {site.business.legalName}</p>
+    </div>
+  </div>
+</footer>

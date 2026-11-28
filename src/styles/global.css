@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+/*
+ * Sterling & Co. design tokens (see docs/design.md → Design Direction).
+ * Ivory paper, navy text and blocks, burgundy details, brass accent. Radius 0, no shadows.
+ */
+@theme {
+  --color-bg: #f6f1e7; /* ivory */
+  --color-fg: #13233a; /* navy text */
+  --color-muted: #5a6170;
+  --color-line: #d9d0bf;
+  --color-primary: #13233a; /* Sterling navy */
+  --color-primary-2: #1c3150; /* navy hover */
+  --color-wine: #6b1f2a; /* burgundy: quotes, link hover, CTA block */
+  --color-wine-2: #561822; /* burgundy hover */
+  --color-accent: #a57c35; /* brass: rules, large figures */
+  --color-accent-ink: #8a6526; /* brass for small text on ivory (AA) */
+  --color-accent-light: #c9a35e; /* brass on navy */
+
+  --font-heading: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-none: 0;
+  --shadow-*: initial;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 77.5rem;
+  padding-inline: 1rem;
+
+  @media (width >= 30rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Small-caps label above section headings */
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Vertical rhythm for page sections */
+@utility section-y {
+  padding-block: 4rem;
+
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 8rem;
+  }
+}
+
+/* Brass underline that draws in from the left on hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Warm, slightly muted photo treatment so stock photos read as one series */
+@utility photo-tone {
+  filter: grayscale(0.35) sepia(0.12) contrast(1.02);
+}
+
+/* Fade-up on scroll, added by the reveal script in BaseLayout */
+@layer base {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hairline that draws across when its section enters the viewport */
+  [data-rule] {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-rule].is-visible {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-rule] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
