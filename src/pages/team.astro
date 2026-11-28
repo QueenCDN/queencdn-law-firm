@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import LawyerProfile from '../components/ui/LawyerProfile.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { pages } from '../data/pages';
+
+const p = pages.team;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.title, path: '/team' },
+];
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={p.title} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader label={p.label} heading={p.heading} intro={p.intro} crumbs={crumbs}>
+    <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+      {
+        team.map((lawyer) => (
+          <li>
+            <a href={`#${lawyer.id}`} class="link-draw font-heading text-xl hover:text-wine">
+              {lawyer.data.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHeader>
+
+  <section class="pb-16 md:pb-24" aria-label="Lawyer profiles">
+    <div class="container-site">
+      <ul class="border-b border-line [&>li:first-child]:border-t-0">
+        {team.map((lawyer, i) => <LawyerProfile lawyer={lawyer} flip={i % 2 === 1} labels={p.labels} />)}
+      </ul>
+    </div>
+  </section>
+
+  <ConsultationCta />
+</BaseLayout>

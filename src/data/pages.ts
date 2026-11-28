@@ -38,6 +38,10 @@ export const pages = {
     heading: 'The situation, what we did, the result',
     intro:
       'Every matter is different, and past results do not guarantee future outcomes. These cases show how we think and how we work. Client names are kept confidential.',
+    imageAlt: 'Man in a blue shirt signing papers with a pen at a desk',
+    labels: { client: 'Client', situation: 'Situation', action: 'What we did', result: 'Result' },
+    disclaimer:
+      'Details have been changed to protect client confidentiality. Past results do not guarantee a similar outcome in your matter.',
   },
   team: {
     title: 'Our Lawyers',
@@ -47,6 +51,7 @@ export const pages = {
     heading: 'Small enough to know your name',
     intro:
       'Five lawyers, six languages and more than a hundred years of combined experience. Your matter is always led by one of the people below.',
+    labels: { areas: 'Practice areas', languages: 'Languages', education: 'Education', admitted: 'Admitted' },
   },
   blog: {
     title: 'Insights',

@@ -1,0 +1,62 @@
+---
+/**
+ * Full case result for the Cases page, set like a case note:
+ * meta in the margin column, situation / what we did / result in the body, headline figure on the right.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  item: CollectionEntry<'cases'>;
+  areaTitle: string;
+  labels: { client: string; situation: string; action: string; result: string };
+}
+
+const { item, areaTitle, labels } = Astro.props;
+const d = item.data;
+const parts = [
+  { label: labels.situation, text: d.situation },
+  { label: labels.action, text: d.action },
+  { label: labels.result, text: d.result },
+];
+---
+
+<li data-reveal id={item.id} class="grid scroll-mt-28 gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-8">
+  <div class="lg:col-span-3">
+    <a href={`/practice-areas/${d.area.id}`} class="eyebrow link-draw text-accent-ink hover:text-wine">{areaTitle}</a>
+    <dl class="mt-4 space-y-3 text-sm">
+      <div>
+        <dt class="text-muted">{labels.client}</dt>
+        <dd class="mt-0.5">{d.client}</dd>
+      </div>
+      <div class="flex gap-6">
+        <div>
+          <dt class="text-muted">Year</dt>
+          <dd class="mt-0.5">{d.year}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Duration</dt>
+          <dd class="mt-0.5">{d.duration}</dd>
+        </div>
+      </div>
+    </dl>
+  </div>
+
+  <div class="lg:col-span-6">
+    <h2 class="text-[1.75rem] leading-snug md:text-[2.1rem]">{d.title}</h2>
+    <dl class="mt-8 border-t border-line">
+      {
+        parts.map((part) => (
+          <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt class="eyebrow pt-0.5 text-[0.75rem] text-muted">{part.label}</dt>
+            <dd>{part.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <p class="lg:col-span-3 lg:text-right">
+    <span class="block font-heading text-5xl leading-none text-wine md:text-6xl">{d.figure}</span>
+    <span class="mt-2 block text-sm text-muted">{d.figureLabel}</span>
+  </p>
+</li>
