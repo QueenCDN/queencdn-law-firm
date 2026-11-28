@@ -112,3 +112,24 @@ export function serviceSchema(service: {
     }),
   };
 }
+
+/** Blog post (Article). Paths are relative to the site root. */
+export function articleSchema(post: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: Date;
+  author: string;
+}): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    url: new URL(post.path, site.url).href,
+    datePublished: post.datePublished.toISOString(),
+    author: { '@type': 'Person', name: post.author },
+    publisher: { '@id': `${site.url}/#business` },
+    inLanguage: site.lang,
+  };
+}

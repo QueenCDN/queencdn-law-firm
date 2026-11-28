@@ -60,6 +60,15 @@ export const pages = {
     label: 'Insights',
     heading: 'Legal guides in plain English',
     intro: 'Short, practical articles written by our lawyers. General information only, not legal advice for your specific situation.',
+    readMore: 'Read the article',
+  },
+  post: {
+    backLabel: 'All insights',
+    authorLabel: 'Written by',
+    disclaimer:
+      'This article is general information, not legal advice. The law may have changed since publication. Speak to a lawyer about your specific situation.',
+    ctaTitle: 'Questions about your own situation?',
+    ctaText: 'Book a consultation and get a written answer from the lawyer who wrote this article or a colleague in the same practice.',
   },
   consultation: {
     title: 'Book a Consultation',
