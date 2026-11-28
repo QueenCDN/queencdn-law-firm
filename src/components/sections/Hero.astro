@@ -1,5 +1,9 @@
 ---
-/** Home hero: asymmetric headline left, framed library photo right, consultation note under it. */
+/**
+ * Home hero. Ivory text column on the left; on the right a navy "evening office" panel that bleeds
+ * to the edge of the screen. The library photo straddles the two tones inside an offset brass frame,
+ * with a burgundy "48 hours" seal over its corner.
+ */
 import { Image } from 'astro:assets';
 import { hero } from '../../data/home';
 import Button from '../ui/Button.astro';
@@ -8,12 +12,23 @@ import library from '../../assets/photos/library.jpg';
 ---
 
 <section class="relative overflow-hidden" aria-labelledby="hero-title">
-  <div class="container-site grid gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-28">
-    <div class="lg:col-span-7 lg:pt-6">
-      <p class="eyebrow text-accent-ink">{hero.eyebrow}</p>
-      <div class="mt-4 h-px w-full bg-line" data-rule></div>
+  <!-- Navy panel: bottom band on mobile, full-height right panel from lg -->
+  <div class="absolute inset-x-0 bottom-0 h-[34%] bg-primary lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:w-[36%]" aria-hidden="true"></div>
 
-      <h1 id="hero-title" class="mt-10 text-[2.75rem] leading-[1.02] tracking-[-0.01em] sm:text-7xl lg:text-[4.1rem] xl:text-[4.75rem]">
+  <!-- Vertical margin note on the navy panel -->
+  <p
+    class="eyebrow absolute top-1/2 right-6 hidden origin-center translate-x-1/2 -translate-y-1/2 rotate-90 text-accent-light/80 xl:block"
+    aria-hidden="true"
+  >
+    Holborn · London · WC1
+  </p>
+
+  <div class="container-site relative grid gap-14 pt-12 pb-16 md:pt-16 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-16">
+    <div class="lg:col-span-6 xl:col-span-7">
+      <p class="eyebrow text-accent-ink">{hero.eyebrow}</p>
+      <div class="mt-4 h-px w-full bg-line lg:max-w-[34rem]" data-rule></div>
+
+      <h1 id="hero-title" class="mt-10 text-[2.75rem] leading-[1.02] tracking-[-0.015em] sm:text-7xl lg:text-[4rem] xl:text-[4.85rem]">
         {hero.titleStart}
         <span class="block text-wine italic">{hero.titleAccent}</span>
       </h1>
@@ -24,25 +39,36 @@ import library from '../../assets/photos/library.jpg';
         <Button href={hero.primary.href} arrow>{hero.primary.label}</Button>
         <TextLink href={hero.secondary.href}>{hero.secondary.label}</TextLink>
       </div>
+
+      <ul class="mt-14 hidden max-w-xl grid-cols-3 border-t border-line pt-6 text-sm text-muted sm:grid">
+        {
+          hero.points.map((point, i) => (
+            <li class:list={['pr-4', i > 0 && 'border-l border-line pl-4']}>
+              <span class="block font-heading text-2xl text-fg">{point.value}</span>
+              {point.label}
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div class="relative lg:col-span-5">
-      <div class="relative ml-4 sm:ml-10 lg:ml-6">
-        <div class="absolute -top-4 -left-4 h-full w-full border border-accent sm:-top-5 sm:-left-5" aria-hidden="true"></div>
+    <div class="relative lg:col-span-6 xl:col-span-5">
+      <div class="relative mx-auto max-w-[30rem] pt-5 pl-5 lg:mr-0 lg:ml-auto">
+        <div class="absolute top-0 left-0 h-[calc(100%-1.25rem)] w-[calc(100%-1.25rem)] border border-accent" aria-hidden="true"></div>
         <Image
           src={library}
           alt={hero.imageAlt}
           widths={[480, 720, 960]}
-          sizes="(min-width: 1024px) 40vw, 90vw"
+          sizes="(min-width: 1024px) 34vw, 90vw"
           class="photo-tone relative aspect-[4/5] w-full object-cover"
           loading="eager"
           fetchpriority="high"
         />
+        <p class="relative -mt-16 mr-4 ml-auto max-w-[17.5rem] bg-wine p-6 text-[0.9375rem] leading-relaxed text-bg sm:-mt-20 lg:absolute lg:bottom-10 lg:-left-16 lg:mt-0 lg:mr-0 lg:ml-0">
+          <span class="mb-2 block font-heading text-3xl text-accent-light">48 hours</span>
+          {hero.note}
+        </p>
       </div>
-      <p class="relative -mt-10 mr-6 ml-auto max-w-[19rem] bg-primary p-6 text-[0.9375rem] leading-relaxed text-bg sm:-mt-14 lg:-ml-10 lg:mr-0">
-        <span class="mb-2 block font-heading text-2xl text-accent-light">48 hours</span>
-        {hero.note}
-      </p>
     </div>
   </div>
 </section>

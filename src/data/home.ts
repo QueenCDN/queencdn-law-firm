@@ -7,6 +7,11 @@ export const hero = {
   primary: { label: 'Book a consultation', href: '/consultation' },
   secondary: { label: 'Our practice areas', href: '/practice-areas' },
   note: 'First consultation within 48 hours. Advice in English, Russian, Turkish, Arabic, French and Italian.',
+  points: [
+    { value: 'Partner-led', label: 'Every matter, from day one' },
+    { value: 'Fixed fees', label: 'Or a clear written estimate' },
+    { value: 'Six languages', label: 'Spoken in the office' },
+  ],
   imageAlt: 'Old law library with leather-bound volumes and a marble bust on the shelves',
 };
 
