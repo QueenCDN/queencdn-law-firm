@@ -1,58 +1,47 @@
-# ⚖️ Sterling & Co. — Law Firm Website
+# Sterling & Co. — Law Firm Website
 
-A premium, trustworthy website for a law firm or accounting practice with practice areas, case results and consultation requests.
+A premium website for a London law firm: practice areas, case results, lawyer profiles, legal guides and a consultation request form.
 
-> Portfolio project by **queencdn**. "Sterling & Co." is a fictional brand created for demonstration purposes.
+> Portfolio project by **queencdn**. "Sterling & Co." is a fictional brand created for demonstration purposes. Photos: Unsplash.
 
-## Overview
+**Live site:** https://sterling-fonerge.netlify.app
 
-Legal and financial services are built on trust. The website must look solid and expensive, explain the services clearly and make it easy to request a consultation.
+## Design
 
-## Target Client
-
-- Law firms and independent lawyers
-- Accounting and tax consultants
-- Immigration and business consultants
+Old City-of-London chambers meets a modern boutique practice. Ivory paper and deep navy sections, burgundy details like a wax seal, brass hairlines and labels. Libre Caslon Text for headings, Source Sans 3 for body text. Square corners, no shadows, case results set as a ledger.
 
 ## Pages
 
 | Page | Description |
 |------|-------------|
-| Home | Hero, practice areas, results, team, consultation call to action |
-| Practice Areas | Services with detailed descriptions |
-| Cases | Selected case results |
-| Team | Lawyer profiles and experience |
-| Blog | Articles and legal updates |
-| Contacts | Office, phone, consultation form |
+| Home | Hero, practice areas, numbers, case results, how we work, team, reviews, consultation call to action |
+| Practice Areas | Overview of six practice areas with fees |
+| Practice Area (×6) | What we help with, typical situations, process, fees, related cases, consultation form |
+| Cases | Seven case results: situation, what we did, result |
+| Team | Five lawyer profiles: areas, languages, education, year admitted |
+| Insights | Article list and article pages (guides and legal updates) |
+| Consultation | Consultation request form (Netlify Forms) and thank-you page |
+| Contacts | Office address, map, hours, directions |
+| 404 | Styled not-found page |
 
-## Key Features
+## Tech Stack
 
-- Elegant, premium design
-- Consultation request form
-- Blog for SEO and expertise
-- Multilingual support (EN / RU / TR)
-- Admin panel for services, cases and articles
-
-## Tech Stack (planned)
-
-- **Backend:** Python, FastAPI
-- **Database:** PostgreSQL
-- **Frontend:** HTML, Tailwind CSS, JavaScript
-- **AI:** LLM API for the chat assistant
-- **DevOps:** Docker, GitHub Actions (CI/CD)
-
-## Roadmap
-
-- [ ] UI design and layout
-- [ ] Static pages and blog
-- [ ] Consultation form
-- [ ] Admin panel
-- [ ] Deployment and CI/CD
+- **Astro 7** (static output) + **TypeScript**
+- **Tailwind CSS v4**, design tokens in `src/styles/global.css`
+- Content collections for practice areas, cases, team and blog posts
+- **Lucide** icons, fonts self-hosted via **Fontsource**
+- **Netlify** hosting and **Netlify Forms**
+- SEO: unique titles and descriptions, Open Graph, sitemap, robots.txt, schema.org (LegalService, Service, Article, BreadcrumbList)
 
 ## Getting Started
 
-Setup instructions will be added once the first version is ready.
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # production build to dist/
+npm run preview   # preview the build
+```
 
 ## Author
 
-**queencdn** — Turnkey web development
+**queencdn** — turnkey web development

@@ -23,20 +23,18 @@ const parts = [
 <li data-reveal id={item.id} class="grid scroll-mt-28 gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-8">
   <div class="lg:col-span-3">
     <a href={`/practice-areas/${d.area.id}`} class="eyebrow link-draw text-accent-ink hover:text-wine">{areaTitle}</a>
-    <dl class="mt-4 space-y-3 text-sm">
-      <div>
+    <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+      <div class="col-span-2">
         <dt class="text-muted">{labels.client}</dt>
         <dd class="mt-0.5">{d.client}</dd>
       </div>
-      <div class="flex gap-6">
-        <div>
-          <dt class="text-muted">Year</dt>
-          <dd class="mt-0.5">{d.year}</dd>
-        </div>
-        <div>
-          <dt class="text-muted">Duration</dt>
-          <dd class="mt-0.5">{d.duration}</dd>
-        </div>
+      <div>
+        <dt class="text-muted">Year</dt>
+        <dd class="mt-0.5">{d.year}</dd>
+      </div>
+      <div>
+        <dt class="text-muted">Duration</dt>
+        <dd class="mt-0.5">{d.duration}</dd>
       </div>
     </dl>
   </div>
