@@ -1,0 +1,35 @@
+---
+/** Rectangular button. Variants follow docs/design.md: navy fill, outline, light (on navy), wine (on CTA blocks). */
+import { ArrowRight } from '@lucide/astro';
+
+export interface Props {
+  href: string;
+  variant?: 'primary' | 'outline' | 'light' | 'outline-light';
+  size?: 'md' | 'sm';
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'md', arrow = false, class: className } = Astro.props;
+
+const variants = {
+  primary: 'bg-primary text-bg border-primary hover:bg-wine hover:border-wine',
+  outline: 'border-fg/30 text-fg hover:border-fg hover:bg-fg hover:text-bg',
+  light: 'bg-bg text-primary border-bg hover:bg-accent-light hover:border-accent-light',
+  'outline-light': 'border-bg/40 text-bg hover:border-bg hover:bg-bg hover:text-primary',
+};
+const sizes = { md: 'px-6 py-3.5 text-base', sm: 'px-4 py-2.5 text-sm' };
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center justify-center gap-2.5 border font-semibold whitespace-nowrap transition-colors duration-200',
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
+>
+  <slot />
+  {arrow && <ArrowRight class="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />}
+</a>

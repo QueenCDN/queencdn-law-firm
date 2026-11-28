@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import { pages } from '../data/pages';
+---
+
+<BaseLayout description={pages.home.description}>
+  <Hero />
+</BaseLayout>
