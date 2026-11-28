@@ -12,6 +12,7 @@ export const pages = {
     heading: 'Legal help for the moments that matter',
     intro:
       'Each practice is led by a partner with at least fifteen years of experience. Choose an area to see typical situations, how we work and our fee format.',
+    imageAlt: 'Bronze statue of Lady Justice, blindfolded, holding the scales',
   },
   cases: {
     title: 'Case Results',
