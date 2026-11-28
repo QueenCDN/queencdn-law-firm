@@ -14,6 +14,22 @@ export const pages = {
       'Each practice is led by a partner with at least fifteen years of experience. Choose an area to see typical situations, how we work and our fee format.',
     imageAlt: 'Bronze statue of Lady Justice, blindfolded, holding the scales',
   },
+  practiceArea: {
+    label: 'Practice area',
+    feesLabel: 'Fees',
+    helpLabel: 'What we help with',
+    helpTitle: 'Matters we handle every week',
+    situationsLabel: 'Typical situations',
+    situationsTitle: 'Clients usually come to us when',
+    processLabel: 'How we work',
+    processTitle: 'From first call to signed papers',
+    casesLabel: 'Related cases',
+    casesTitle: 'Recent results in this area',
+    formLabel: 'Consultation',
+    formTitle: 'Tell us about your matter',
+    formText: 'A lawyer from this practice will read your request and contact you within one working day. Everything you share is confidential.',
+    phoneLabel: 'Prefer to talk now?',
+  },
   cases: {
     title: 'Case Results',
     description:

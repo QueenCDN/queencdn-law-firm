@@ -1,0 +1,143 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import PracticeIcon from '../../components/ui/PracticeIcon.astro';
+import StepItem from '../../components/ui/StepItem.astro';
+import CaseRow from '../../components/ui/CaseRow.astro';
+import ConsultationForm from '../../components/forms/ConsultationForm.astro';
+import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+import { pages } from '../../data/pages';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const areas = await getCollection('practiceAreas');
+  return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const d = area.data;
+const { Content } = await render(area);
+const t = pages.practiceArea;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: pages.practiceAreas.title, path: '/practice-areas' },
+  { name: d.title, path: `/practice-areas/${area.id}` },
+];
+
+const cases = (await getCollection('cases', ({ data }) => data.area.id === area.id)).sort((a, b) => a.data.order - b.data.order);
+const phone = site.business.phone;
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.seoDescription}
+  schema={[breadcrumbSchema(crumbs), serviceSchema({ name: `${d.title} — ${site.name}`, description: d.seoDescription })]}
+>
+  <PageHeader label={t.label} heading={d.title} crumbs={crumbs}>
+    <div class="mt-8 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed">
+      <Content />
+    </div>
+
+    <aside slot="aside" class="bg-primary p-8 text-bg md:p-10" aria-label="Fees">
+      <PracticeIcon name={d.icon} class="size-9 text-accent-light" />
+      <p class="eyebrow mt-8 text-accent-light">{t.feesLabel}</p>
+      <p class="mt-3 font-heading text-[1.75rem] leading-snug">{d.pricing.from}</p>
+      <p class="mt-3 text-bg/75">{d.pricing.format}</p>
+      <p class="mt-6 border-t border-bg/20 pt-6 text-sm text-bg/65">{d.pricing.note}</p>
+    </aside>
+  </PageHeader>
+
+  <!-- What we help with -->
+  <section class="section-y" aria-labelledby="help-title">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-accent-ink">{t.helpLabel}</p>
+        <h2 id="help-title" data-reveal class="mt-5 text-[2.1rem] sm:text-5xl">{t.helpTitle}</h2>
+      </div>
+      <ul class="border-t border-line sm:grid sm:grid-cols-2 sm:gap-x-8 lg:col-span-8">
+        {
+          d.helpWith.map((item) => (
+            <li data-reveal class="flex gap-4 border-b border-line py-5">
+              <span class="mt-[0.8rem] h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
+              <span class="text-lg">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Typical situations -->
+  <section class="section-y bg-primary text-bg" aria-labelledby="situations-title">
+    <div class="container-site">
+      <SectionHeader label={t.situationsLabel} title={t.situationsTitle} tone="light">
+        <span slot="title" id="situations-title">{t.situationsTitle}</span>
+      </SectionHeader>
+      <ul class="mt-14 border-b border-bg/15">
+        {
+          d.situations.map((s) => (
+            <li data-reveal class="grid gap-4 border-t border-bg/15 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+              <h3 class="font-heading text-2xl leading-snug text-accent-light italic md:col-span-5 md:col-start-4 md:text-[1.75rem]">{s.title}</h3>
+              <p class="text-bg/75 md:col-span-4">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section-y" aria-labelledby="process-title">
+    <div class="container-site">
+      <SectionHeader label={t.processLabel} title={t.processTitle}>
+        <span slot="title" id="process-title">{t.processTitle}</span>
+      </SectionHeader>
+      <div class="relative mt-14 md:mt-20">
+        <div class="absolute top-2 bottom-2 left-[5.5px] w-px bg-line lg:hidden" aria-hidden="true"></div>
+        <div data-rule class="absolute top-0 left-0 hidden h-px w-full bg-accent/60 lg:block" aria-hidden="true"></div>
+        <ol class="relative grid lg:grid-cols-4">
+          {d.process.map((step, i) => <StepItem step={i + 1} title={step.title} text={step.text} />)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related cases -->
+  {
+    cases.length > 0 && (
+      <section class="section-y border-t border-line" aria-labelledby="cases-title">
+        <div class="container-site">
+          <SectionHeader label={t.casesLabel} title={t.casesTitle}>
+            <span slot="title" id="cases-title">
+              {t.casesTitle}
+            </span>
+          </SectionHeader>
+          <ul class="mt-14 border-b border-line">
+            {cases.map((item) => (
+              <CaseRow item={item} areaTitle={d.title} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Consultation form -->
+  <section id="consultation" class="section-y border-t border-line" aria-labelledby="form-title">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-accent-ink">{t.formLabel}</p>
+        <h2 id="form-title" data-reveal class="mt-5 text-[2.1rem] sm:text-5xl">{t.formTitle}</h2>
+        <p class="mt-6 max-w-sm text-lg text-muted">{t.formText}</p>
+        <p class="mt-8 text-muted">
+          {t.phoneLabel}<br />
+          <a href={`tel:${phone.replace(/\s/g, '')}`} class="link-draw font-heading text-2xl text-fg hover:text-wine">{phone}</a>
+        </p>
+      </div>
+      <ConsultationForm area={area.id} class="lg:col-span-7 lg:col-start-6" />
+    </div>
+  </section>
+</BaseLayout>
