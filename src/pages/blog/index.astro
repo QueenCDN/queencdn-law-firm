@@ -1,0 +1,83 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import TextLink from '../../components/ui/TextLink.astro';
+import ConsultationCta from '../../components/sections/ConsultationCta.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { formatDate } from '../../lib/format';
+import { pages } from '../../data/pages';
+
+const p = pages.blog;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.title, path: '/blog' },
+];
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const items = await Promise.all(
+  posts.map(async (post) => ({
+    post,
+    author: (await getEntry(post.data.author))?.data.name ?? '',
+    area: (await getEntry(post.data.area))?.data.title ?? '',
+  })),
+);
+const [lead, ...rest] = items;
+---
+
+<BaseLayout title={p.title} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader label={p.label} heading={p.heading} intro={p.intro} crumbs={crumbs} />
+
+  <!-- Latest article, set large on navy -->
+  <section class="bg-primary text-bg" aria-label="Latest article">
+    <div class="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-3">
+        <p class="eyebrow text-accent-light">{lead.post.data.kind}</p>
+        <p class="mt-3 text-sm text-bg/65">
+          <time datetime={lead.post.data.date.toISOString()}>{formatDate(lead.post.data.date)}</time><br />
+          {lead.area}
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <h2 data-reveal class="text-[2.1rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem]">
+          <a href={`/blog/${lead.post.id}`} class="link-draw hover:text-accent-light">{lead.post.data.title}</a>
+        </h2>
+        <p data-reveal class="mt-6 max-w-2xl text-lg text-bg/75">{lead.post.data.description}</p>
+        <p class="mt-6 text-sm text-bg/65">{lead.author} · {lead.post.data.readingTime}</p>
+        <TextLink href={`/blog/${lead.post.id}`} tone="light" class="mt-8">{p.readMore}</TextLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y" aria-label="More articles">
+    <div class="container-site">
+      <ul class="border-b border-line">
+        {
+          rest.map(({ post, author, area }) => (
+            <li data-reveal class="border-t border-line">
+              <a href={`/blog/${post.id}`} class="group grid gap-4 py-10 md:grid-cols-12 md:gap-8">
+                <p class="text-sm text-muted md:col-span-3">
+                  <span class="eyebrow block text-accent-ink">{post.data.kind}</span>
+                  <time datetime={post.data.date.toISOString()} class="mt-2 block">
+                    {formatDate(post.data.date)}
+                  </time>
+                </p>
+                <div class="md:col-span-6">
+                  <h2 class="text-2xl leading-snug transition-colors group-hover:text-wine md:text-[2rem]">{post.data.title}</h2>
+                  <p class="mt-3 text-muted">{post.data.description}</p>
+                </div>
+                <p class="text-sm text-muted md:col-span-3 md:text-right">
+                  {area}
+                  <br />
+                  {author} · {post.data.readingTime}
+                </p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ConsultationCta />
+</BaseLayout>

@@ -1,11 +1,44 @@
 ---
+import { Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { formTexts } from '../data/consultation';
+import { pages } from '../data/pages';
+import { site } from '../config/site';
+
+const p = pages.thanks;
+const phone = site.business.phone;
 ---
 
-<BaseLayout title="Thank you" description="Your request has been sent." noindex>
-  <section class="container-site py-24">
-    <h1 class="text-4xl font-semibold">Thank you!</h1>
-    <p class="mt-4 text-muted">We received your request and will contact you soon.</p>
-    <a href="/" class="mt-8 inline-block underline">Back to home</a>
+<BaseLayout title={p.title} description={p.description} noindex>
+  <section class="section-y" aria-labelledby="page-title">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-3">
+        <p class="eyebrow text-accent-ink">{p.label}</p>
+      </div>
+      <div class="lg:col-span-8">
+        <div data-rule class="h-px w-full bg-line"></div>
+        <span class="mt-10 inline-flex size-16 items-center justify-center border border-wine text-wine" aria-hidden="true">
+          <Check class="size-7" stroke-width={1.5} />
+        </span>
+        <h1 id="page-title" class="mt-6 max-w-3xl text-[2.4rem] leading-[1.08] sm:text-6xl">{formTexts.success.title}</h1>
+        <p class="mt-8 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed">
+          {formTexts.success.text}
+          <a href={`tel:${phone.replace(/\s/g, '')}`} class="whitespace-nowrap text-fg underline decoration-accent underline-offset-4 hover:text-wine">{phone}</a>.
+        </p>
+
+        <h2 class="eyebrow mt-16 text-accent-ink">{p.nextLabel}</h2>
+        <ul class="mt-4 border-t border-line">
+          {
+            p.next.map((item) => (
+              <li class="flex flex-col gap-2 border-b border-line py-5 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-muted">{item.text}</span>
+                <TextLink href={item.href}>{item.label}</TextLink>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </section>
 </BaseLayout>

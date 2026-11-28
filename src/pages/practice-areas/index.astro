@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import PracticeEntry from '../../components/ui/PracticeEntry.astro';
+import ConsultationCta from '../../components/sections/ConsultationCta.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { pages } from '../../data/pages';
+import justice from '../../assets/photos/justice.jpg';
+
+const p = pages.practiceAreas;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.title, path: '/practice-areas' },
+];
+const areas = (await getCollection('practiceAreas')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={p.title} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader label={p.label} heading={p.heading} intro={p.intro} crumbs={crumbs} image={justice} imageAlt={p.imageAlt} />
+
+  <section class="pb-16 md:pb-24" aria-label="All practice areas">
+    <div class="container-site">
+      <ul class="border-b border-line [&>li:first-child]:border-t-0">
+        {areas.map((area) => <PracticeEntry area={area} />)}
+      </ul>
+    </div>
+  </section>
+
+  <ConsultationCta />
+</BaseLayout>

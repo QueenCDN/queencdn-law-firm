@@ -1,0 +1,24 @@
+---
+/** Home: practice areas as list rows with a label column on the left. */
+import { getCollection } from 'astro:content';
+import { sections } from '../../data/home';
+import PracticeRow from '../ui/PracticeRow.astro';
+import TextLink from '../ui/TextLink.astro';
+
+const areas = (await getCollection('practiceAreas')).sort((a, b) => a.data.order - b.data.order);
+const s = sections.practice;
+---
+
+<section class="section-y border-t border-line" aria-labelledby="practice-title">
+  <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <p class="eyebrow text-accent-ink">{s.label}</p>
+      <h2 id="practice-title" data-reveal class="mt-5 text-[2.1rem] sm:text-5xl">{s.title}</h2>
+      <p data-reveal class="mt-6 max-w-md text-lg text-muted">{s.text}</p>
+      <TextLink href={s.link.href} class="mt-8">{s.link.label}</TextLink>
+    </div>
+    <ul class="border-t border-line lg:col-span-8">
+      {areas.map((area) => <PracticeRow area={area} />)}
+    </ul>
+  </div>
+</section>

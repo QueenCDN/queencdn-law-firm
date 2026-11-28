@@ -1,0 +1,91 @@
+---
+/**
+ * Consultation request (Netlify Forms, one form name for the whole site).
+ * Underline-only inputs on ivory, labels above, brass focus line.
+ * `area` preselects a practice area on practice area pages.
+ */
+import { getCollection } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { contactMethods, formTexts } from '../../data/consultation';
+
+export interface Props {
+  area?: string;
+  class?: string;
+}
+
+const { area, class: className } = Astro.props;
+const areas = (await getCollection('practiceAreas')).sort((a, b) => a.data.order - b.data.order);
+const field =
+  'w-full border-0 border-b border-fg/30 bg-transparent px-0 py-3 text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-none';
+const label = 'eyebrow text-[0.75rem] text-muted';
+---
+
+<NetlifyForm name="consultation" class:list={['grid gap-x-8 gap-y-8 sm:grid-cols-2', className]}>
+  <label class="grid gap-1 sm:col-span-2">
+    <span class={label}>Full name</span>
+    <input name="name" type="text" required autocomplete="name" class={field} />
+  </label>
+
+  <label class="grid gap-1">
+    <span class={label}>Email</span>
+    <input name="email" type="email" required autocomplete="email" class={field} />
+  </label>
+
+  <label class="grid gap-1">
+    <span class={label}>Phone</span>
+    <input name="phone" type="tel" required autocomplete="tel" class={field} />
+  </label>
+
+  <label class="grid gap-1 sm:col-span-2">
+    <span class={label}>Practice area</span>
+    <select name="area" required class:list={[field, 'cursor-pointer']}>
+      <option value="" disabled selected={!area}>{formTexts.areaPlaceholder}</option>
+      {
+        areas.map((item) => (
+          <option value={item.data.title} selected={item.id === area}>
+            {item.data.title}
+          </option>
+        ))
+      }
+      <option value="Not sure">{formTexts.areaOther}</option>
+    </select>
+  </label>
+
+  <label class="grid gap-1 sm:col-span-2">
+    <span class={label}>Your situation</span>
+    <textarea name="situation" rows="4" required class:list={[field, 'resize-y']}></textarea>
+    <span class="mt-1 text-sm text-muted">{formTexts.situationHint}</span>
+  </label>
+
+  <fieldset class="sm:col-span-2">
+    <legend class={label}>Preferred contact method</legend>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {
+        contactMethods.map((method, i) => (
+          <label class="cursor-pointer">
+            <input type="radio" name="contact-method" value={method} checked={i === 0} class="peer sr-only" />
+            <span class="inline-block border border-fg/25 px-4 py-2 text-sm transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-fg">
+              {method}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <label class="flex items-start gap-3 text-sm text-muted sm:col-span-2">
+    <input type="checkbox" name="consent" required class="mt-1 size-4 shrink-0 accent-primary" />
+    <span>{formTexts.consent}</span>
+  </label>
+
+  <div class="sm:col-span-2">
+    <button
+      type="submit"
+      class="group inline-flex items-center gap-2.5 border border-primary bg-primary px-6 py-3.5 font-semibold text-bg transition-colors duration-200 hover:border-wine hover:bg-wine"
+    >
+      {formTexts.submit}
+      <ArrowRight class="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+    </button>
+  </div>
+</NetlifyForm>

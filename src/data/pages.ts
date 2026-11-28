@@ -12,6 +12,23 @@ export const pages = {
     heading: 'Legal help for the moments that matter',
     intro:
       'Each practice is led by a partner with at least fifteen years of experience. Choose an area to see typical situations, how we work and our fee format.',
+    imageAlt: 'Bronze statue of Lady Justice, blindfolded, holding the scales',
+  },
+  practiceArea: {
+    label: 'Practice area',
+    feesLabel: 'Fees',
+    helpLabel: 'What we help with',
+    helpTitle: 'Matters we handle every week',
+    situationsLabel: 'Typical situations',
+    situationsTitle: 'Clients usually come to us when',
+    processLabel: 'How we work',
+    processTitle: 'From first call to signed papers',
+    casesLabel: 'Related cases',
+    casesTitle: 'Recent results in this area',
+    formLabel: 'Consultation',
+    formTitle: 'Tell us about your matter',
+    formText: 'A lawyer from this practice will read your request and contact you within one working day. Everything you share is confidential.',
+    phoneLabel: 'Prefer to talk now?',
   },
   cases: {
     title: 'Case Results',
@@ -21,6 +38,10 @@ export const pages = {
     heading: 'The situation, what we did, the result',
     intro:
       'Every matter is different, and past results do not guarantee future outcomes. These cases show how we think and how we work. Client names are kept confidential.',
+    imageAlt: 'Man in a blue shirt signing papers with a pen at a desk',
+    labels: { client: 'Client', situation: 'Situation', action: 'What we did', result: 'Result' },
+    disclaimer:
+      'Details have been changed to protect client confidentiality. Past results do not guarantee a similar outcome in your matter.',
   },
   team: {
     title: 'Our Lawyers',
@@ -30,6 +51,7 @@ export const pages = {
     heading: 'Small enough to know your name',
     intro:
       'Five lawyers, six languages and more than a hundred years of combined experience. Your matter is always led by one of the people below.',
+    labels: { areas: 'Practice areas', languages: 'Languages', education: 'Education', admitted: 'Admitted' },
   },
   blog: {
     title: 'Insights',
@@ -38,6 +60,15 @@ export const pages = {
     label: 'Insights',
     heading: 'Legal guides in plain English',
     intro: 'Short, practical articles written by our lawyers. General information only, not legal advice for your specific situation.',
+    readMore: 'Read the article',
+  },
+  post: {
+    backLabel: 'All insights',
+    authorLabel: 'Written by',
+    disclaimer:
+      'This article is general information, not legal advice. The law may have changed since publication. Speak to a lawyer about your specific situation.',
+    ctaTitle: 'Questions about your own situation?',
+    ctaText: 'Book a consultation and get a written answer from the lawyer who wrote this article or a colleague in the same practice.',
   },
   consultation: {
     title: 'Book a Consultation',
@@ -52,6 +83,9 @@ export const pages = {
       { title: '£150 fixed', text: 'Deducted from the fee if you instruct us' },
       { title: 'Within 48 hours', text: 'Usual time to the first meeting' },
     ],
+    directLabel: 'Prefer to call or write?',
+    formTitle: 'Your request',
+    formText: 'All fields are required. It takes about two minutes.',
   },
   contacts: {
     title: 'Contacts',
@@ -65,6 +99,11 @@ export const pages = {
       { title: 'Parking', text: 'Public car park on Saffron Hill, 6 minutes on foot. Our street is in the Congestion Charge zone.' },
       { title: 'Access', text: 'Step-free entrance and lift to all floors. Please tell us in advance if you need assistance.' },
     ],
+    labels: { address: 'Address', phone: 'Phone', email: 'Email', hours: 'Office hours' },
+    mapTitle: 'Map of the Sterling & Co. office area in Holborn, London',
+    mapLink: 'Open a larger map',
+    directionsLabel: 'Getting here',
+    directionsTitle: 'Finding the office',
   },
   notFound: {
     title: 'Page Not Found',
@@ -73,11 +112,24 @@ export const pages = {
     label: 'Error 404',
     heading: 'This page could not be found',
     text: 'The link may be out of date or the page has moved. Here are some useful places to continue.',
+    links: [
+      { label: 'Home page', href: '/' },
+      { label: 'Practice areas', href: '/practice-areas' },
+      { label: 'Case results', href: '/cases' },
+      { label: 'Contacts', href: '/contacts' },
+    ],
   },
   thanks: {
     title: 'Thank You',
     description:
       'Thank you for contacting Sterling & Co. A lawyer will review your request and contact you within one working day to arrange your confidential consultation.',
+    label: 'Request received',
+    nextLabel: 'While you wait',
+    next: [
+      { text: 'See how we handled similar matters', label: 'Case results', href: '/cases' },
+      { text: 'Read short guides written by our lawyers', label: 'Insights', href: '/blog' },
+      { text: 'Find the office and plan your visit', label: 'Contacts', href: '/contacts' },
+    ],
   },
 };
 

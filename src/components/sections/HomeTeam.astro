@@ -1,0 +1,33 @@
+---
+/** Home: team preview on navy. Text column on the left, four staggered portraits on the right. */
+import { getCollection } from 'astro:content';
+import { sections } from '../../data/home';
+import LawyerCard from '../ui/LawyerCard.astro';
+import TextLink from '../ui/TextLink.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const s = sections.team;
+---
+
+<section class="section-y bg-primary text-bg" aria-labelledby="team-title">
+  <div class="container-site">
+    <p class="eyebrow text-accent-light">{s.label}</p>
+    <div data-rule class="mt-4 h-px w-full bg-bg/20"></div>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <h2 id="team-title" data-reveal class="text-[2.1rem] sm:text-5xl">{s.title}</h2>
+        <p data-reveal class="mt-6 max-w-md text-lg text-bg/75">{s.text}</p>
+        <TextLink href={s.link.href} tone="light" class="mt-8">{s.link.label}</TextLink>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:col-span-8 lg:grid-cols-4 lg:gap-x-6">
+        {
+          team.map((lawyer, i) => (
+            <LawyerCard lawyer={lawyer} tone="light" href={`/team#${lawyer.id}`} class:list={[i % 2 === 1 && 'mt-12 lg:mt-16']} />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

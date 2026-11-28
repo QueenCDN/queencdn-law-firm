@@ -1,0 +1,34 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import CaseEntry from '../components/ui/CaseEntry.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { pages } from '../data/pages';
+import signing from '../assets/photos/signing.jpg';
+
+const p = pages.cases;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.title, path: '/cases' },
+];
+
+const items = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const rows = await Promise.all(items.map(async (item) => ({ item, areaTitle: (await getEntry(item.data.area))?.data.title ?? '' })));
+---
+
+<BaseLayout title={p.title} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader label={p.label} heading={p.heading} intro={p.intro} crumbs={crumbs} image={signing} imageAlt={p.imageAlt} />
+
+  <section class="pb-16 md:pb-24" aria-label="All case results">
+    <div class="container-site">
+      <ul class="border-b border-line [&>li:first-child]:border-t-0">
+        {rows.map(({ item, areaTitle }) => <CaseEntry item={item} areaTitle={areaTitle} labels={p.labels} />)}
+      </ul>
+      <p class="mt-8 max-w-2xl text-sm text-muted">{p.disclaimer}</p>
+    </div>
+  </section>
+
+  <ConsultationCta />
+</BaseLayout>

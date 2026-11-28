@@ -1,0 +1,48 @@
+---
+/**
+ * Practice area on the overview page, set like an entry in a legal register:
+ * title and summary on the left, what we help with in the middle, fee format on the right.
+ */
+import type { CollectionEntry } from 'astro:content';
+import PracticeIcon from './PracticeIcon.astro';
+import TextLink from './TextLink.astro';
+
+export interface Props {
+  area: CollectionEntry<'practiceAreas'>;
+}
+
+const { area } = Astro.props;
+const d = area.data;
+const href = `/practice-areas/${area.id}`;
+---
+
+<li data-reveal class="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-8">
+  <div class="lg:col-span-4">
+    <PracticeIcon name={d.icon} class="size-9 text-accent" />
+    <h2 class="mt-6 text-3xl leading-tight md:text-[2.4rem]">
+      <a href={href} class="link-draw hover:text-wine">{d.title}</a>
+    </h2>
+    <p class="mt-4 max-w-sm text-muted">{d.summary}</p>
+  </div>
+
+  <div class="lg:col-span-5">
+    <h3 class="eyebrow text-accent-ink">We help with</h3>
+    <ul class="mt-4 border-t border-line">
+      {
+        d.helpWith.slice(0, 4).map((item) => (
+          <li class="flex gap-3 border-b border-line py-3">
+            <span class="mt-[0.7rem] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex flex-col items-start lg:col-span-3">
+    <h3 class="eyebrow text-accent-ink">Fees</h3>
+    <p class="mt-4 font-heading text-2xl leading-snug text-wine">{d.pricing.from}</p>
+    <p class="mt-2 text-sm text-muted">{d.pricing.format}</p>
+    <TextLink href={href} class="mt-8">About this practice</TextLink>
+  </div>
+</li>

@@ -1,0 +1,36 @@
+---
+/** Lawyer card: 4:5 portrait, serif name, role and languages in small caps. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  lawyer: CollectionEntry<'team'>;
+  tone?: 'dark' | 'light';
+  href?: string;
+  class?: string;
+}
+
+const { lawyer, tone = 'dark', href, class: className } = Astro.props;
+const light = tone === 'light';
+const d = lawyer.data;
+const Wrapper = href ? 'a' : 'div';
+---
+
+<article data-reveal class={className}>
+  <Wrapper href={href} class="group block">
+    <div class:list={['overflow-hidden border', light ? 'border-bg/15' : 'border-line']}>
+      <Image
+        src={d.photo}
+        alt={d.photoAlt}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+        class="photo-tone aspect-[4/5] w-full object-cover"
+      />
+    </div>
+    <h3 class:list={['mt-5 text-2xl leading-tight', light ? 'text-bg' : 'text-fg']}>
+      <span class="link-draw">{d.name}</span>
+    </h3>
+    <p class:list={['mt-2 eyebrow', light ? 'text-accent-light' : 'text-accent-ink']}>{d.role}</p>
+    <p class:list={['mt-1 text-sm', light ? 'text-bg/65' : 'text-muted']}>{d.languages.join(' · ')}</p>
+  </Wrapper>
+</article>

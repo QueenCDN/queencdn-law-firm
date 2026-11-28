@@ -1,0 +1,24 @@
+---
+/**
+ * One step of a process on a timeline: square brass marker on a hairline, step label, serif title, text.
+ * Vertical on mobile (line on the left), horizontal from lg (line on top).
+ */
+export interface Props {
+  step: number;
+  title: string;
+  text: string;
+  tone?: 'dark' | 'light';
+}
+
+const { step, title, text, tone = 'dark' } = Astro.props;
+const light = tone === 'light';
+---
+
+<li data-reveal class="relative pb-12 pl-10 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-12 lg:pr-8">
+  <span
+    class:list={['absolute top-1.5 left-0 size-3 border lg:top-[-6px]', light ? 'border-accent-light bg-primary' : 'border-accent bg-bg']}
+    aria-hidden="true"></span>
+  <p class:list={['eyebrow', light ? 'text-accent-light' : 'text-accent-ink']}>Step {step}</p>
+  <h3 class:list={['mt-3 text-2xl leading-snug md:text-[1.6rem]', light ? 'text-bg' : 'text-fg']}>{title}</h3>
+  <p class:list={['mt-3 max-w-xs', light ? 'text-bg/75' : 'text-muted']}>{text}</p>
+</li>

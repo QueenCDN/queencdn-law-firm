@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { pages } from '../data/pages';
+import { primaryCta } from '../config/navigation';
+
+const p = pages.notFound;
 ---
 
-<BaseLayout title="Page not found" description="This page does not exist." noindex>
-  <section class="container-site py-24">
-    <p class="text-sm text-muted">404</p>
-    <h1 class="mt-2 text-4xl font-semibold">Page not found</h1>
-    <a href="/" class="mt-8 inline-block underline">Back to home</a>
+<BaseLayout title={p.title} description={p.description} noindex>
+  <section class="section-y" aria-labelledby="page-title">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-accent-ink">{p.label}</p>
+        <p class="mt-6 font-heading text-[7rem] leading-none text-wine italic md:text-[10rem]" aria-hidden="true">404</p>
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6 lg:pt-10">
+        <div data-rule class="h-px w-full bg-line"></div>
+        <h1 id="page-title" class="mt-10 text-[2.4rem] leading-[1.08] sm:text-6xl">{p.heading}</h1>
+        <p class="mt-6 max-w-xl text-lg text-muted">{p.text}</p>
+        <ul class="mt-10 border-t border-line">
+          {
+            p.links.map((link) => (
+              <li class="border-b border-line py-5">
+                <TextLink href={link.href}>{link.label}</TextLink>
+              </li>
+            ))
+          }
+        </ul>
+        <Button href={primaryCta.href} arrow class="mt-10">{primaryCta.label}</Button>
+      </div>
+    </div>
   </section>
 </BaseLayout>
