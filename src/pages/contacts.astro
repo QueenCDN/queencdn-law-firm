@@ -1,37 +1,116 @@
 ---
-/**
- * Example page: unique title/description, breadcrumbs schema and a Netlify form.
- */
+import { Clock, Mail, MapPin, Phone } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NetlifyForm from '../components/forms/NetlifyForm.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
 import { breadcrumbSchema } from '../lib/schema';
+import { pages } from '../data/pages';
+import { site } from '../config/site';
 
-const schema = [
-  breadcrumbSchema([
-    { name: 'Home', path: '/' },
-    { name: 'Contacts', path: '/contacts' },
-  ]),
+const p = pages.contacts;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.title, path: '/contacts' },
 ];
+const b = site.business;
+const { lat, lng } = b.geo;
+const d = 0.0035;
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - d * 1.6},${lat - d},${lng + d * 1.6},${lat + d}&layer=mapnik&marker=${lat},${lng}`;
+const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
 ---
 
-<BaseLayout title="Contacts" description="Contact us by phone, email or the form. Address, working hours and directions." schema={schema}>
-  <section class="container-site py-16">
-    <h1 class="text-4xl font-semibold">Contacts</h1>
+<BaseLayout title={p.title} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader label={p.label} heading={p.heading} intro={p.intro} crumbs={crumbs} />
 
-    <NetlifyForm name="contact" class="mt-8 grid max-w-md gap-4">
-      <label class="grid gap-1">
-        Name
-        <input name="name" required autocomplete="name" class="border border-fg/20 px-3 py-2" />
-      </label>
-      <label class="grid gap-1">
-        Email
-        <input name="email" type="email" required autocomplete="email" class="border border-fg/20 px-3 py-2" />
-      </label>
-      <label class="grid gap-1">
-        Message
-        <textarea name="message" rows="4" class="border border-fg/20 px-3 py-2"></textarea>
-      </label>
-      <button type="submit" class="bg-fg px-5 py-3 text-bg">Send</button>
-    </NetlifyForm>
+  <section class="section-y" aria-label="Office details">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <!-- Details -->
+      <div class="lg:col-span-5">
+        <dl class="border-t border-line">
+          <div class="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-6">
+            <MapPin class="mt-1 size-5 text-accent" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <dt class="eyebrow text-[0.75rem] text-muted">{p.labels.address}</dt>
+              <dd class="mt-2">
+                <address class="font-heading text-xl leading-snug not-italic">
+                  {b.address.street}<br />Holborn, {b.address.city} {b.address.postalCode}
+                </address>
+              </dd>
+            </div>
+          </div>
+          <div class="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-6">
+            <Phone class="mt-1 size-5 text-accent" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <dt class="eyebrow text-[0.75rem] text-muted">{p.labels.phone}</dt>
+              <dd class="mt-2">
+                <a href={`tel:${b.phone.replace(/\s/g, '')}`} class="link-draw font-heading text-xl hover:text-wine">{b.phone}</a>
+              </dd>
+            </div>
+          </div>
+          <div class="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-6">
+            <Mail class="mt-1 size-5 text-accent" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <dt class="eyebrow text-[0.75rem] text-muted">{p.labels.email}</dt>
+              <dd class="mt-2">
+                <a href={`mailto:${b.email}`} class="link-draw font-heading text-xl hover:text-wine">{b.email}</a>
+              </dd>
+            </div>
+          </div>
+          <div class="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-6">
+            <Clock class="mt-1 size-5 text-accent" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <dt class="eyebrow text-[0.75rem] text-muted">{p.labels.hours}</dt>
+              <dd class="mt-2">
+                <ul class="space-y-1">
+                  {
+                    b.hoursLabel.map((h) => (
+                      <li class="flex justify-between gap-6">
+                        <span>{h.days}</span>
+                        <span class="text-muted">{h.time}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Map in the brass frame -->
+      <div class="lg:col-span-6 lg:col-start-7">
+        <div class="relative pt-4 pl-4">
+          <div class="absolute top-0 left-0 h-[calc(100%-1rem)] w-[calc(100%-1rem)] border border-accent" aria-hidden="true"></div>
+          <iframe
+            src={mapSrc}
+            title={p.mapTitle}
+            loading="lazy"
+            class="relative aspect-[4/3] w-full border border-line grayscale-[0.6] sepia-[0.15]"></iframe>
+        </div>
+        <a href={mapLink} target="_blank" rel="noopener" class="link-draw mt-4 inline-block text-sm text-muted hover:text-wine">{p.mapLink}</a>
+      </div>
+    </div>
   </section>
+
+  <!-- Getting here -->
+  <section class="section-y border-t border-line" aria-labelledby="directions-title">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-accent-ink">{p.directionsLabel}</p>
+        <h2 id="directions-title" data-reveal class="mt-5 text-[2.1rem] sm:text-5xl">{p.directionsTitle}</h2>
+      </div>
+      <dl class="border-t border-line lg:col-span-8">
+        {
+          p.directions.map((item) => (
+            <div data-reveal class="grid gap-2 border-b border-line py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+              <dt class="font-heading text-xl">{item.title}</dt>
+              <dd class="text-muted">{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <ConsultationCta />
 </BaseLayout>

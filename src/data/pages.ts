@@ -83,6 +83,9 @@ export const pages = {
       { title: '£150 fixed', text: 'Deducted from the fee if you instruct us' },
       { title: 'Within 48 hours', text: 'Usual time to the first meeting' },
     ],
+    directLabel: 'Prefer to call or write?',
+    formTitle: 'Your request',
+    formText: 'All fields are required. It takes about two minutes.',
   },
   contacts: {
     title: 'Contacts',
@@ -96,6 +99,11 @@ export const pages = {
       { title: 'Parking', text: 'Public car park on Saffron Hill, 6 minutes on foot. Our street is in the Congestion Charge zone.' },
       { title: 'Access', text: 'Step-free entrance and lift to all floors. Please tell us in advance if you need assistance.' },
     ],
+    labels: { address: 'Address', phone: 'Phone', email: 'Email', hours: 'Office hours' },
+    mapTitle: 'Map of the Sterling & Co. office area in Holborn, London',
+    mapLink: 'Open a larger map',
+    directionsLabel: 'Getting here',
+    directionsTitle: 'Finding the office',
   },
   notFound: {
     title: 'Page Not Found',
@@ -104,11 +112,24 @@ export const pages = {
     label: 'Error 404',
     heading: 'This page could not be found',
     text: 'The link may be out of date or the page has moved. Here are some useful places to continue.',
+    links: [
+      { label: 'Home page', href: '/' },
+      { label: 'Practice areas', href: '/practice-areas' },
+      { label: 'Case results', href: '/cases' },
+      { label: 'Contacts', href: '/contacts' },
+    ],
   },
   thanks: {
     title: 'Thank You',
     description:
       'Thank you for contacting Sterling & Co. A lawyer will review your request and contact you within one working day to arrange your confidential consultation.',
+    label: 'Request received',
+    nextLabel: 'While you wait',
+    next: [
+      { text: 'See how we handled similar matters', label: 'Case results', href: '/cases' },
+      { text: 'Read short guides written by our lawyers', label: 'Insights', href: '/blog' },
+      { text: 'Find the office and plan your visit', label: 'Contacts', href: '/contacts' },
+    ],
   },
 };
 
